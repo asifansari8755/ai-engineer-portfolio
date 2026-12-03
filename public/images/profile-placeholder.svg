@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="silhouetteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" rx="240" fill="#030712"/>
+  <rect width="480" height="480" rx="240" fill="url(#bgGlow)"/>
+  <g opacity="0.22" stroke="#60a5fa" stroke-width="1">
+    <circle cx="240" cy="240" r="205" stroke-dasharray="6 8"/>
+    <circle cx="240" cy="240" r="168" stroke-dasharray="2 10"/>
+  </g>
+  <circle cx="240" cy="240" r="188" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.85"/>
+  <!-- Stylized AI Engineer Avatar Silhouette -->
+  <circle cx="240" cy="182" r="58" fill="url(#silhouetteGrad)" stroke="url(#ringGrad)" stroke-width="2"/>
+  <path d="M126 378 C134 300 182 266 240 266 C298 266 346 300 354 378" fill="url(#silhouetteGrad)" stroke="url(#ringGrad)" stroke-width="2"/>
+  <!-- Subtle Neural Nodes around portrait -->
+  <g fill="#38bdf8" opacity="0.85">
+    <circle cx="98" cy="170" r="4"/>
+    <circle cx="382" cy="170" r="4"/>
+    <circle cx="116" cy="296" r="3.5" fill="#a855f7"/>
+    <circle cx="364" cy="296" r="3.5" fill="#a855f7"/>
+  </g>
+  <g stroke="#818cf8" stroke-width="1" opacity="0.45">
+    <line x1="98" y1="170" x2="182" y2="182"/>
+    <line x1="382" y1="170" x2="298" y2="182"/>
+    <line x1="116" y1="296" x2="170" y2="290"/>
+    <line x1="364" y1="296" x2="310" y2="290"/>
+  </g>
+  <text x="240" y="194" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" fill="url(#ringGrad)" letter-spacing="4">AA</text>
+  <rect x="132" y="392" width="216" height="30" rx="15" fill="#0f172a" fill-opacity="0.85" stroke="url(#ringGrad)" stroke-width="1"/>
+  <text x="240" y="411" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1" letter-spacing="1.5">PROFILE PHOTO PLACEHOLDER</text>
+</svg>
