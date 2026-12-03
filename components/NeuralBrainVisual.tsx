@@ -78,21 +78,25 @@ export default function NeuralBrainVisual() {
         ))}
       </svg>
 
-      {/* Center Circular Profile Photo Placeholder inside Glowing Frame */}
+      {/* Center Circular Profile Photo inside Glowing Purple-Blue Frame */}
       <motion.div
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex aspect-square h-56 w-56 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/70 via-indigo-500/60 to-sky-400/70 p-[2.5px] shadow-[0_0_55px_-8px_rgba(139,92,246,0.65)] sm:h-72 sm:w-72"
+        className="relative z-10 flex aspect-square h-56 w-56 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/85 via-indigo-500/75 to-sky-400/85 p-[3px] shadow-[0_0_55px_-6px_rgba(139,92,246,0.72),0_0_28px_-4px_rgba(56,189,248,0.45)] sm:h-72 sm:w-72"
       >
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-[#050a18]">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[#050a18] ring-1 ring-white/20">
           <Image
             src={PROFILE.profileImage}
-            alt={`${PROFILE.name} profile placeholder`}
+            alt={`${PROFILE.name} — ${PROFILE.fullTitle}`}
             fill
             priority
-            sizes="(max-width: 640px) 240px, 288px"
-            className="object-cover"
+            sizes="(max-width: 640px) 224px, 288px"
+            className="object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-purple-300/25"
           />
         </div>
       </motion.div>
