@@ -9,10 +9,21 @@ import {
   Info,
   Layers,
   Smartphone,
+  Sparkles,
   X,
 } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { GitHubIcon } from "./Icons";
 import SectionHeader from "./SectionHeader";
+
+const AI_TECH_TAGS = new Set(["Google Gemini AI"]);
+
+function getTechTagClass(tech: string): string {
+  if (AI_TECH_TAGS.has(tech)) {
+    return "font-mono-code rounded-md border border-sky-400/45 bg-gradient-to-r from-purple-500/20 to-sky-500/20 px-2.5 py-1 text-[11px] font-semibold text-sky-100 shadow-[0_0_12px_-4px_rgba(56,189,248,0.45)]";
+  }
+  return "font-mono-code rounded-md border border-purple-400/20 bg-purple-500/10 px-2.5 py-1 text-[11px] text-purple-200";
+}
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
@@ -61,6 +72,12 @@ export default function Projects() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/90 via-transparent to-transparent" />
+                {project.aiHighlight ? (
+                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1 rounded-full border border-sky-400/50 bg-gradient-to-r from-purple-600/80 to-blue-600/80 px-3 py-1 text-[11px] font-semibold text-white shadow-[0_0_16px_-2px_rgba(168,85,247,0.65)] backdrop-blur-md">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    <span>Featured AI Project</span>
+                  </span>
+                ) : null}
                 <span className="absolute top-3.5 right-3.5 rounded-full border border-purple-400/40 bg-[#030712]/80 px-3 py-1 text-[11px] font-semibold text-sky-200 backdrop-blur-md">
                   {project.categoryLabel}
                 </span>
@@ -104,44 +121,58 @@ export default function Projects() {
                   </ul>
 
                   {/* Technology Stack Tags */}
-                  <ul
-                    aria-label={`${project.name} technology stack`}
-                    className="mt-4 flex flex-wrap gap-1.5"
-                  >
-                    {project.techStack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="font-mono-code rounded-md border border-purple-400/20 bg-purple-500/10 px-2.5 py-1 text-[11px] text-purple-200"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-5">
+                    <p className="font-mono-code mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                      Tech Stack
+                    </p>
+                    <ul
+                      aria-label={`${project.name} technology stack`}
+                      className="flex flex-wrap gap-1.5"
+                    >
+                      {project.techStack.map((tech) => (
+                        <li key={tech} className={getTechTagClass(tech)}>
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="mt-6 flex items-center gap-3 border-t border-slate-800/80 pt-4">
+                {/* Responsive Action Buttons */}
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-800/80 pt-4">
                   {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="gradient-border-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                      className="gradient-border-btn inline-flex min-w-[110px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
                     >
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Live Demo</span>
                     </a>
                   ) : (
-                    <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-500/10 px-3.5 py-2.5 text-xs font-semibold text-sky-200">
+                    <span className="inline-flex min-w-[110px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-500/10 px-3.5 py-2.5 text-xs font-semibold text-sky-200">
                       <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Mobile App</span>
                     </span>
                   )}
 
+                  {project.githubUrl ? (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-w-[110px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-purple-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>GitHub Code</span>
+                    </a>
+                  ) : null}
+
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-purple-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                    className="inline-flex min-w-[110px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-purple-400/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
                   >
                     <Info className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Project Details</span>
@@ -183,9 +214,17 @@ export default function Projects() {
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="inline-flex rounded-full border border-purple-400/35 bg-purple-500/15 px-3 py-1 text-xs font-semibold text-purple-200">
-                {selectedProject.categoryLabel}
-              </span>
+              <div className="flex flex-wrap items-center gap-2 pr-10">
+                {selectedProject.aiHighlight ? (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/50 bg-gradient-to-r from-purple-600/75 to-blue-600/75 px-3 py-1 text-xs font-semibold text-white">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    <span>Featured AI Project</span>
+                  </span>
+                ) : null}
+                <span className="inline-flex rounded-full border border-purple-400/35 bg-purple-500/15 px-3 py-1 text-xs font-semibold text-purple-200">
+                  {selectedProject.categoryLabel}
+                </span>
+              </div>
 
               <h3
                 id="project-modal-title"
@@ -220,14 +259,11 @@ export default function Projects() {
 
               <div className="mt-5">
                 <h4 className="font-mono-code text-xs font-semibold tracking-wider text-purple-300 uppercase">
-                  Technology Stack
+                  Tech Stack
                 </h4>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {selectedProject.techStack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="font-mono-code rounded-md border border-purple-400/25 bg-purple-500/10 px-2.5 py-1 text-xs text-purple-200"
-                    >
+                    <li key={tech} className={getTechTagClass(tech)}>
                       {tech}
                     </li>
                   ))}
@@ -242,6 +278,17 @@ export default function Projects() {
                 >
                   Close
                 </button>
+                {selectedProject.githubUrl ? (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-purple-400 hover:text-white"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>GitHub Code</span>
+                  </a>
+                ) : null}
                 {selectedProject.liveUrl ? (
                   <a
                     href={selectedProject.liveUrl}

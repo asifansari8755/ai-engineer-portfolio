@@ -16,11 +16,14 @@ export type ProjectItem = {
   title: string;
   description: string;
   categoryLabel: string;
+  aiHighlight?: boolean;
   image: string;
   features: string[];
   techStack: string[];
   /** Actual verified live deployment URL when available; null otherwise. */
   liveUrl: string | null;
+  /** Actual verified GitHub repository URL when available; null otherwise. */
+  githubUrl: string | null;
 };
 
 export type EducationItem = {
@@ -194,8 +197,9 @@ export const PROJECTS: ProjectItem[] = [
     name: "CareerAI",
     title: "AI-Powered Resume & Job Matching Platform",
     description:
-      "A full-stack AI-powered career platform that analyzes resumes using Google Gemini AI and generates ATS scores, missing skills, strengths, weaknesses and personalized improvement suggestions.",
+      "Full-stack AI career platform integrating Google Gemini AI to evaluate resumes, generate ATS scores, detect missing skills, highlight strengths and weaknesses, and match candidates with jobs via Next.js, Prisma ORM, and PostgreSQL.",
     categoryLabel: "AI & Full-Stack Web",
+    aiHighlight: true,
     image: "/images/project-careerai.svg",
     features: [
       "AI Resume Analysis",
@@ -217,13 +221,14 @@ export const PROJECTS: ProjectItem[] = [
       "PostgreSQL (Neon)",
     ],
     liveUrl: "https://careerajob.netlify.app",
+    githubUrl: null,
   },
   {
     id: "servicehub",
     name: "ServiceHub",
     title: "Local Service Marketplace Platform",
     description:
-      "A full-stack marketplace connecting users with local service professionals.",
+      "Full-stack local service marketplace built with React 19, Node.js, Express.js, and MongoDB, featuring real-time Socket.IO messaging, Leaflet & OpenStreetMap provider discovery, dynamic filtering, booking workflows, and admin analytics.",
     categoryLabel: "Full-Stack & Real-Time",
     image: "/images/project-servicehub.svg",
     features: [
@@ -247,13 +252,14 @@ export const PROJECTS: ProjectItem[] = [
       "OpenStreetMap",
     ],
     liveUrl: "https://service-hub-alpha-bay.vercel.app",
+    githubUrl: null,
   },
   {
     id: "my-homes",
     name: "My Homes",
     title: "Property Discovery Mobile Application",
     description:
-      "A cross-platform mobile application for real estate exploration featuring property search, advanced filtering and detailed property listings.",
+      "Cross-platform Flutter & Dart real estate discovery app featuring multi-criteria property filtering, interactive map search, appointment scheduling, wishlists, user authentication, and offline-first local data storage.",
     categoryLabel: "Cross-Platform Mobile",
     image: "/images/project-myhomes.svg",
     features: [
@@ -267,6 +273,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ["Flutter", "Dart", "Local Storage", "Maps API"],
     liveUrl: null,
+    githubUrl: null,
   },
 ];
 
