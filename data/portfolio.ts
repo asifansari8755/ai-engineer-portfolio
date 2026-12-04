@@ -59,7 +59,7 @@ export const PROFILE = {
   github: "https://github.com/asifansari8755",
   resumePath: "/resume/ASIF-ANSARI-RESUME.pdf",
   resumeDownloadName: "ASIF-ANSARI-RESUME.pdf",
-  profileImage: "/images/asif-profile-1080x1080.jpg",
+  profileImage: "/images/asif-profile-new.png.png",
   careerObjective:
     "To launch a focused career in AI and Machine Learning, continuously strengthen Python development competencies, and contribute meaningfully to complex software projects.",
   preferredRoles: "AI Engineer Trainee, Junior AI/ML Engineer",
